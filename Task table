@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Эффективные планеры для жизни</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #141416;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      max-width: 760px;
+      width: 100%;
+      padding: 72px 24px 60px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: clamp(34px, 7vw, 56px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 2.5vw, 20px);
+      line-height: 1.5;
+      color: #A1A1AA;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #6347D1 0%, #5236C2 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 500;
+      padding: 18px 44px;
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(99, 71, 209, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(99, 71, 209, 0.5);
+    }
+
+    /* Секция со стопкой макетов планера */
+    .showcase {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-top: 64px;
+      height: 360px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card-mockup {
+      position: absolute;
+      width: 90%;
+      max-width: 560px;
+      background: #F8FAFC;
+      color: #1E293B;
+      border-radius: 16px;
+      border: 4px solid #09090B;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      padding: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    /* Нижняя карточка (Бюджет) */
+    .card-bottom {
+      top: 135px;
+      transform: rotate(-3deg) scale(0.92);
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    /* Средняя карточка (Задачи) */
+    .card-middle {
+      top: 70px;
+      transform: rotate(2.5deg) scale(0.96);
+      z-index: 2;
+      opacity: 0.95;
+    }
+
+    /* Верхняя карточка (Трекер привычек) */
+    .card-top {
+      top: 0;
+      transform: rotate(1.5deg);
+      z-index: 3;
+    }
+
+    .card-top:hover {
+      transform: rotate(0deg) translateY(-6px);
+    }
+
+    /* Декоративная сетка внутри карточки */
+    .mockup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+
+    .badge {
+      background: #DBEAFE;
+      color: #1D4ED8;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .badge-pink {
+      background: #FCE7F3;
+      color: #BE185D;
+    }
+
+    .grid-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .grid-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 48px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .line-placeholder {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 4px;
+    }
+
+    .checks-placeholder {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #93C5FD 0px,
+        #93C5FD 8px,
+        transparent 8px,
+        transparent 14px
+      );
+      border-radius: 3px;
+    }
+
+    .progress-pill {
+      height: 10px;
+      background: #3B82F6;
+      border-radius: 99px;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="hero">
+    <h1>Эффективные планеры для жизни</h1>
+    <p class="subtitle">
+      Создайте систему привычек, задач и бюджета с нашими планерами
+    </p>
+    <a href="#catalog" class="cta-button">Смотреть планеры</a>
+
+    <!-- Блок визуализации (замените содержимое карточек на свои скриншоты при необходимости) -->
+    <div class="showcase">
+      <div class="card-mockup card-bottom">
+        <div class="mockup-header">
+          <span class="badge">Обзор бюджета</span>
+          <span style="font-size: 12px; color: #64748B;">Доходы и расходы</span>
+        </div>
+        <div class="grid-rows">
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 80%;"></div></div>
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 60%;"></div></div>
+        </div>
+      </div>
+
+      <div class="card-mockup card-middle">
+        <div class="mockup-header">
+          <span class="badge badge-pink">Ежедневные задачи</span>
+          <span style="font-size: 12px; color: #64748B;">Приоритеты</span>
+        </div>
+        <div class="grid-rows">
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 90%;"></div></div>
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 70%;"></div></div>
+        </div>
+      </div>
+
+      <div class="card-mockup card-top">
+        <div class="mockup-header">
+          <span class="badge">Январь — Трекер привычек</span>
+          <span style="font-size: 12px; font-weight: 700; color: #2563EB;">Прогресс 84%</span>
+        </div>
+        <div class="grid-rows">
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 100%;"></div></div>
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 85%;"></div></div>
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 75%;"></div></div>
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 92%;"></div></div>
+          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 65%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
