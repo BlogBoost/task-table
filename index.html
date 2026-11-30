@@ -3,15 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Эффективные планеры для жизни</title>
+  <title>Эффективные планеры для жизни — Бесплатно</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -25,10 +29,46 @@
       overflow-x: hidden;
     }
 
+    /* Верхняя панель */
+    header {
+      width: 100%;
+      max-width: 960px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .donate-header-btn {
+      background: rgba(99, 71, 209, 0.15);
+      border: 1px solid rgba(99, 71, 209, 0.4);
+      color: #C4B5FD;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .donate-header-btn:hover {
+      background: #6347D1;
+      color: #ffffff;
+    }
+
+    /* Главный экран */
     .hero {
       max-width: 760px;
       width: 100%;
-      padding: 72px 24px 60px;
+      padding: 48px 24px 40px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -51,6 +91,13 @@
       margin-bottom: 40px;
     }
 
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: center;
+    }
+
     .cta-button {
       display: inline-flex;
       align-items: center;
@@ -58,12 +105,14 @@
       background: linear-gradient(135deg, #6347D1 0%, #5236C2 100%);
       color: #ffffff;
       text-decoration: none;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 500;
-      padding: 18px 44px;
+      padding: 16px 36px;
       border-radius: 14px;
       box-shadow: 0 12px 32px rgba(99, 71, 209, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: none;
+      cursor: pointer;
     }
 
     .cta-button:hover {
@@ -71,13 +120,33 @@
       box-shadow: 0 16px 38px rgba(99, 71, 209, 0.5);
     }
 
-    /* Секция со стопкой макетов планера */
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1C1C1F;
+      border: 1px solid #27272A;
+      color: #E4E4E7;
+      font-size: 17px;
+      font-weight: 500;
+      padding: 16px 28px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .secondary-button:hover {
+      border-color: #6347D1;
+      background: #232328;
+    }
+
+    /* Стопка макетов */
     .showcase {
       position: relative;
       width: 100%;
       max-width: 680px;
-      margin-top: 64px;
-      height: 360px;
+      margin-top: 60px;
+      height: 340px;
       display: flex;
       justify-content: center;
     }
@@ -95,34 +164,11 @@
       transition: transform 0.3s ease;
     }
 
-    /* Нижняя карточка (Бюджет) */
-    .card-bottom {
-      top: 135px;
-      transform: rotate(-3deg) scale(0.92);
-      z-index: 1;
-      opacity: 0.9;
-    }
+    .card-bottom { top: 135px; transform: rotate(-3deg) scale(0.92); z-index: 1; opacity: 0.9; }
+    .card-middle { top: 70px; transform: rotate(2.5deg) scale(0.96); z-index: 2; opacity: 0.95; }
+    .card-top { top: 0; transform: rotate(1.5deg); z-index: 3; }
+    .card-top:hover { transform: rotate(0deg) translateY(-6px); }
 
-    /* Средняя карточка (Задачи) */
-    .card-middle {
-      top: 70px;
-      transform: rotate(2.5deg) scale(0.96);
-      z-index: 2;
-      opacity: 0.95;
-    }
-
-    /* Верхняя карточка (Трекер привычек) */
-    .card-top {
-      top: 0;
-      transform: rotate(1.5deg);
-      z-index: 3;
-    }
-
-    .card-top:hover {
-      transform: rotate(0deg) translateY(-6px);
-    }
-
-    /* Декоративная сетка внутри карточки */
     .mockup-header {
       display: flex;
       justify-content: space-between;
@@ -142,59 +188,219 @@
       text-transform: uppercase;
     }
 
-    .badge-pink {
-      background: #FCE7F3;
-      color: #BE185D;
-    }
-
-    .grid-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .grid-row {
-      display: grid;
-      grid-template-columns: 110px 1fr 48px;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .line-placeholder {
-      height: 10px;
-      background: #E2E8F0;
-      border-radius: 4px;
-    }
-
+    .badge-pink { background: #FCE7F3; color: #BE185D; }
+    .grid-rows { display: flex; flex-direction: column; gap: 8px; }
+    .grid-row { display: grid; grid-template-columns: 110px 1fr 48px; gap: 8px; align-items: center; }
+    .line-placeholder { height: 10px; background: #E2E8F0; border-radius: 4px; }
     .checks-placeholder {
       height: 14px;
-      background: repeating-linear-gradient(
-        90deg,
-        #93C5FD 0px,
-        #93C5FD 8px,
-        transparent 8px,
-        transparent 14px
-      );
+      background: repeating-linear-gradient(90deg, #93C5FD 0px, #93C5FD 8px, transparent 8px, transparent 14px);
       border-radius: 3px;
     }
+    .progress-pill { height: 10px; background: #3B82F6; border-radius: 99px; }
 
-    .progress-pill {
-      height: 10px;
-      background: #3B82F6;
+    /* Каталог бесплатных планеров */
+    .catalog {
+      width: 100%;
+      max-width: 960px;
+      padding: 60px 24px 60px;
+    }
+
+    .catalog-title {
+      font-size: clamp(26px, 5vw, 38px);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .catalog-subtitle {
+      text-align: center;
+      color: #A1A1AA;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #1C1C1F;
+      border: 1px solid #27272A;
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: #6347D1;
+    }
+
+    .product-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #34D399;
+      background: rgba(52, 211, 153, 0.12);
+      padding: 5px 12px;
       border-radius: 99px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+
+    .product-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .product-card p {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #A1A1AA;
+      margin-bottom: 24px;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid #27272A;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #34D399;
+    }
+
+    .get-btn {
+      background: #6347D1;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 12px 22px;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .get-btn:hover {
+      background: #5236C2;
+    }
+
+    /* Блок поддержки (Донат) */
+    .donate-banner {
+      width: calc(100% - 48px);
+      max-width: 912px;
+      margin: 20px 24px 80px;
+      background: linear-gradient(135deg, rgba(99, 71, 209, 0.18) 0%, rgba(28, 28, 31, 0.95) 100%);
+      border: 1px solid rgba(99, 71, 209, 0.35);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .donate-banner h2 {
+      font-size: clamp(22px, 4vw, 30px);
+      margin-bottom: 12px;
+    }
+
+    .donate-banner p {
+      color: #A1A1AA;
+      max-width: 520px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+
+    /* Модальное окно доната */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #1C1C1F;
+      border: 1px solid #2E2E34;
+      border-radius: 22px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: #A1A1AA;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal-box h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .modal-box p {
+      color: #A1A1AA;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .donate-link-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #6347D1 0%, #5236C2 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 8px;
     }
   </style>
 </head>
 <body>
 
+  <header>
+    <a href="#" class="logo">NextPlanners</a>
+    <button class="donate-header-btn" onclick="openDonate()">💜 Поддержать проект</button>
+  </header>
+
   <main class="hero">
     <h1>Эффективные планеры для жизни</h1>
     <p class="subtitle">
-      Создайте систему привычек, задач и бюджета с нашими планерами
+      Создайте систему привычек, задач и бюджета с нашими бесплатными планерами
     </p>
-    <a href="#catalog" class="cta-button">Смотреть планеры</a>
+    <div class="hero-buttons">
+      <a href="#catalog" class="cta-button">Смотреть планеры</a>
+      <button class="secondary-button" onclick="openDonate()">Отправить донат</button>
+    </div>
 
-    <!-- Блок визуализации (замените содержимое карточек на свои скриншоты при необходимости) -->
     <div class="showcase">
       <div class="card-mockup card-bottom">
         <div class="mockup-header">
@@ -202,37 +408,57 @@
           <span style="font-size: 12px; color: #64748B;">Доходы и расходы</span>
         </div>
         <div class="grid-rows">
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 80%;"></div></div>
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 60%;"></div></div>
-        </div>
-      </div>
+          Ежедневные задачи
+Приоритеты
 
-      <div class="card-mockup card-middle">
-        <div class="mockup-header">
-          <span class="badge badge-pink">Ежедневные задачи</span>
-          <span style="font-size: 12px; color: #64748B;">Приоритеты</span>
-        </div>
-        <div class="grid-rows">
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 90%;"></div></div>
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 70%;"></div></div>
-        </div>
-      </div>
 
-      <div class="card-mockup card-top">
-        <div class="mockup-header">
-          <span class="badge">Январь — Трекер привычек</span>
-          <span style="font-size: 12px; font-weight: 700; color: #2563EB;">Прогресс 84%</span>
-        </div>
-        <div class="grid-rows">
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 100%;"></div></div>
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 85%;"></div></div>
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 75%;"></div></div>
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 92%;"></div></div>
-          <div class="grid-row"><div class="line-placeholder"></div><div class="checks-placeholder"></div><div class="progress-pill" style="width: 65%;"></div></div>
-        </div>
-      </div>
-    </div>
-  </main>
 
-</body>
-</html>
+
+
+Январь — Трекер привычек
+Прогресс 84%
+
+
+
+
+
+
+
+
+
+
+Бесплатные планеры
+Откройте таблицу, нажмите «Файл → Создать копию» и пользуйтесь бесплатно
+Google Таблицы
+Трекер привычек
+Удобная сетка на каждый день с автоматическим подсчетом прогресса и графиками динамики.
+Бесплатно
+Открыть
+
+Google Таблицы
+Планер задач
+Система планирования на неделю и месяц с приоритетами, дедлайнами и статусами выполнения.
+Бесплатно
+Открыть
+
+Комплект 3 в 1
+Учет бюджета
+Контроль доходов, расходов и финансовых целей с наглядными диаграммами.
+Бесплатно
+Открыть
+
+
+Понравились планеры? 💜
+Все шаблоны доступны абсолютно бесплатно. Если они помогли вам навести порядок в делах, вы можете поддержать развитие проекта любой суммой.
+Поддержать донатом
+×
+Поддержать автора 💜
+Спасибо за любую поддержку! Это мотивирует создавать новые бесплатные шаблоны и улучшать сайт.
+Перейти на DonationAlerts
+
+function openDonate() {
+document.getElementById('donateModal').classList.add('active');
+}
+function closeDonate() {
+document.getElementById('donateModal').classList.remove('active');
+}
